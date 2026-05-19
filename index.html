@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CV – Derick Vasquez Manrique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --white:   #ffffff;
+      --bg:      #f4f6f9;
+      --surface: #ffffff;
+      --sidebar: #1a2e4a;
+      --accent:  #2563eb;
+      --accent2: #0ea5e9;
+      --text:    #1e293b;
+      --muted:   #64748b;
+      --border:  #e2e8f0;
+      --light:   #f8fafc;
+      --serif:   'Playfair Display', serif;
+      --sans:    'Inter', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      font-family: var(--sans);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--sidebar);
+      padding: .7rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,.15);
+    }
+
+    .nav-brand {
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: #fff;
+      letter-spacing: .05em;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,.75);
+      text-decoration: none;
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .nav-ext {
+      display: flex;
+      gap: .6rem;
+    }
+
+    .nav-ext a {
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      text-decoration: none;
+      font-size: .72rem;
+      font-weight: 500;
+      padding: .3rem .8rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.2);
+      transition: background .2s;
+    }
+    .nav-ext a:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* ── WRAPPER ── */
+    .wrapper {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* ── HEADER CARD ── */
+    .header-card {
+      background: var(--sidebar);
+      border-radius: 16px;
+      padding: 2.5rem 2.5rem 2rem;
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      box-shadow: 0 4px 24px rgba(26,46,74,.18);
+    }
+
+    .avatar-ring {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 3px solid var(--sidebar);
+    }
+
+    .header-info h1 {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: .3rem;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background: rgba(37,99,235,.35);
+      color: var(--accent2);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .25rem .75rem;
+      border-radius: 20px;
+      border: 1px solid rgba(14,165,233,.3);
+      margin-bottom: 1.1rem;
+    }
+
+    .contact-chips {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    .contact-chips li a,
+    .contact-chips li span {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.85);
+      font-size: .72rem;
+      padding: .3rem .65rem;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .contact-chips li a:hover { background: rgba(255,255,255,.18); }
+
+    /* ── GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 1.75rem;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 6px rgba(0,0,0,.05);
+    }
+
+    /* ── SECTION TITLE ── */
+    .sec-title {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--sidebar);
+      margin-bottom: 1rem;
+      padding-bottom: .45rem;
+      border-bottom: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .sec-title span {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ── OBJETIVO ── */
+    #objetivo p {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.75;
+    }
+
+    /* ── TABLA FORMACIÓN ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .82rem;
+    }
+
+    thead tr {
+      background: var(--light);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--sidebar);
+      padding: .6rem .75rem;
+      font-size: .75rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: .6rem .75rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    td:first-child { color: var(--text); font-weight: 500; }
+
+    tfoot td {
+      font-style: italic;
+      color: var(--muted);
+      font-size: .78rem;
+      background: var(--light);
+      border-top: 1px solid var(--border);
+      border-bottom: none;
+    }
+
+    tr:hover td { background: #f8fafc; }
+
+    /* ── PROYECTOS ── */
+    article.project {
+      border-left: 3px solid var(--accent);
+      padding: .75rem 0 .75rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    article.project:last-child { margin-bottom: 0; }
+
+    article.project h3 {
+      font-size: .92rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: .2rem;
+    }
+
+    article.project p {
+      color: var(--muted);
+      font-size: .83rem;
+      margin-bottom: .4rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--accent);
+      font-size: .68rem;
+      font-weight: 500;
+      padding: .15rem .5rem;
+      border-radius: 4px;
+      margin: .1rem .15rem 0 0;
+    }
+
+    /* ── MULTIMEDIA ── */
+    .media-label {
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: .4rem;
+    }
+
+    .media-block { margin-bottom: 1rem; }
+    .media-block:last-child { margin-bottom: 0; }
+
+    video, audio {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── HABILIDADES ── */
+    .skills-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+    }
+
+    .skills-list li {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 500;
+      padding: .3rem .7rem;
+      border-radius: 6px;
+    }
+
+    /* ── DL GLOSARIO ── */
+    dl.tech-dict dt {
+      font-weight: 600;
+      color: var(--sidebar);
+      font-size: .82rem;
+      margin-top: .7rem;
+    }
+    dl.tech-dict dt:first-child { margin-top: 0; }
+    dl.tech-dict dd {
+      color: var(--muted);
+      font-size: .8rem;
+      margin-left: .85rem;
+    }
+
+    /* ── IDIOMAS ── */
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .45rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .84rem;
+    }
+    .lang-item:last-child { border-bottom: none; }
+    .lang-name { font-weight: 500; color: var(--text); }
+
+    .dots {
+      display: flex;
+      gap: 4px;
+    }
+    .dots span {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .dots span.on { background: var(--accent); }
+
+    /* ── REFERENCIAS ── */
+    .ref-wrap {
+      display: flex;
+      gap: .85rem;
+      align-items: flex-start;
+    }
+    .ref-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+    .ref-data strong { font-size: .88rem; color: var(--text); }
+    .ref-data span { display: block; font-size: .78rem; color: var(--muted); }
+    .ref-data a {
+      color: var(--accent);
+      font-size: .75rem;
+      text-decoration: none;
+    }
+    .ref-data a:hover { text-decoration: underline; }
+
+    /* ── FORMULARIO ── */
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: .85rem;
+      background: var(--light);
+    }
+    legend {
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 0 .4rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .85rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+      margin-bottom: .7rem;
+    }
+    label {
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+    input, select, textarea {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: .85rem;
+      padding: .5rem .7rem;
+      transition: border-color .2s, box-shadow .2s;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+    }
+    textarea { resize: vertical; min-height: 80px; }
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: .6rem 1.6rem;
+      font-family: var(--sans);
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: .04em;
+      transition: opacity .2s, transform .1s;
+    }
+    .btn:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* ── GITHUB BUTTON ── */
+    .gh-btn {
+      display: block;
+      text-align: center;
+      background: var(--sidebar);
+      color: #fff;
+      text-decoration: none;
+      font-size: .78rem;
+      font-weight: 600;
+      padding: .65rem 1.2rem;
+      border-radius: 8px;
+      transition: background .2s;
+    }
+    .gh-btn:hover { background: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--sidebar);
+      color: rgba(255,255,255,.55);
+      text-align: center;
+      padding: 1.25rem 2rem;
+      font-size: .75rem;
+      margin-top: .5rem;
+    }
+    footer a { color: var(--accent2); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width: 720px){
+      .header-card { grid-template-columns: 1fr; text-align: center; }
+      .avatar-ring { width: 120px; height: 120px; margin: 0 auto; }
+      .grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Derick Vasquez Manrique</span>
+  <ul class="nav-links">
+    <li><a href="#objetivo">Objetivo</a></li>
+    <li><a href="#formacion">Formación</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#multimedia">Media</a></li>
+    <li><a href="#idiomas">Idiomas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#referencias">Referencias</a></li>
+  </ul>
+  <div class="nav-ext">
+    <a href="https://linkedin.com/in/derickvasquez" target="_blank" rel="noopener">🔗 LinkedIn</a>
+    <a href="https://github.com/derickvasquez-max" target="_blank" rel="noopener">🐙 GitHub</a>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<div class="wrapper">
+<header id="inicio" class="header-card">
+  <div class="avatar-ring">
+    <img src="data:image/jpeg;base64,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" alt="Fotografía profesional de Derick Vasquez Manrique" width="150" height="150"/>
+  </div>
+  <div class="header-info">
+    <h1>Derick Vasquez Manrique</h1>
+    <div class="role-badge">Junior IT Developer · Desarrollo de Sistemas de Información</div>
+    <ul class="contact-chips">
+      <li><span>📍 Lima, Perú</span></li>
+      <li><a href="mailto:derick.vasquez@iestpmonfortianos.edu.pe">✉ derick.vasquez@iestpmonfortianos.edu.pe</a></li>
+      <li><a href="tel:+51917302352">📱 +51 917 302 352</a></li>
+      <li><a href="https://github.com/derickvasquez-max" target="_blank" rel="noopener">🐙 github.com/derickvasquez-max</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- GRID -->
+<div class="grid">
+
+  <!-- COLUMNA PRINCIPAL -->
+  <div>
+
+    <!-- OBJETIVO -->
+    <section id="objetivo" class="card">
+      <h2 class="sec-title"><span></span>Objetivo Profesional</h2>
+      <p>Estudiante de Desarrollo de Sistemas de Información en el IESTP Misioneros Monfortianos, con orientación al análisis, diseño y desarrollo de soluciones tecnológicas. Poseo bases sólidas en HTML5 y estructuración semántica, y me encuentro en constante aprendizaje de nuevas herramientas del ecosistema TI. Busco incorporarme a un equipo de desarrollo donde pueda aportar mis habilidades técnicas, consolidar mi perfil profesional y contribuir activamente en proyectos de sistemas de información.</p>
+    </section>
+
+    <!-- FORMACIÓN -->
+    <section id="formacion" class="card">
+      <h2 class="sec-title"><span></span>Formación Académica</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Institución</th>
+            <th>Carrera / Certificación</th>
+            <th>Período</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>IESTP Misioneros Monfortianos</td>
+            <td>Desarrollo de Sistemas de Información</td>
+            <td>2024 – 2027</td>
+            <td>En curso</td>
+          </tr>
+          <tr>
+            <td>W3Schools</td>
+            <td>HTML5 Fundamentals Certificate</td>
+            <td>2024</td>
+            <td>Obtenido</td>
+          </tr>
+          <tr>
+            <td>Google</td>
+            <td>Fundamentos de Soporte Técnico</td>
+            <td>2024</td>
+            <td>Obtenido</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="4">* Formación activa – Ciclo I, Primer Año</td></tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="card">
+      <h2 class="sec-title"><span></span>Proyectos Destacados</h2>
+      <article class="project">
+        <h3>Sistema de Matrícula Web</h3>
+        <p>Formulario de matrícula estudiantil con validación nativa HTML5, uso de fieldsets y controles de selección por grado y sección.</p>
+        <span class="tag">HTML5</span><span class="tag">Forms</span><span class="tag">Semántica</span>
+      </article>
+      <article class="project">
+        <h3>Plataforma de Telemedicina</h3>
+        <p>Maqueta de portal médico con secciones informativas, tabla de horarios de atención y multimedia embebido para tutoriales de salud.</p>
+        <span class="tag">HTML5</span><span class="tag">Tables</span><span class="tag">Multimedia</span>
+      </article>
+      <article class="project">
+        <h3>Catálogo de Productos TI</h3>
+        <p>Catálogo con listas de descripción de especificaciones técnicas, imágenes optimizadas y navegación por anclas internas.</p>
+        <span class="tag">HTML5</span><span class="tag">DL/DT/DD</span><span class="tag">Navegación</span>
+      </article>
+    </section>
+
+    <!-- MULTIMEDIA -->
+    <section id="multimedia" class="card">
+      <h2 class="sec-title"><span></span>Presentación Multimedia</h2>
+      <div class="media-block">
+        <p class="media-label">▶ Video de Presentación Personal</p>
+        <video controls width="100%">
+          <source src="presentacion.mp4" type="video/mp4"/>
+          <source src="presentacion.webm" type="video/webm"/>
+          Tu navegador no soporta video. <a href="presentacion.mp4">Descargar</a>
+        </video>
+      </div>
+      <div class="media-block">
+        <p class="media-label">🎙 Audio-Resumen Técnico</p>
+        <audio controls>
+          <source src="resumen_tecnico.mp3" type="audio/mpeg"/>
+          <source src="resumen_tecnico.ogg" type="audio/ogg"/>
+          Tu navegador no soporta audio. <a href="resumen_tecnico.mp3">Descargar</a>
+        </audio>
+      </div>
+    </section>
+
+    <!-- FORMULARIO -->
+    <section id="contacto" class="card">
+      <h2 class="sec-title"><span></span>Contáctame</h2>
+      <form action="#" method="post" novalidate>
+        <fieldset>
+          <legend>Datos del Remitente</legend>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej. María López" required pattern="[A-Za-záéíóúÁÉÍÓÚñÑ\s]{3,}" autocomplete="name"/>
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" name="email" placeholder="correo@empresa.com" required autocomplete="email"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="telefono">Teléfono</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="+51 999 999 999" pattern="[\+]?[0-9\s\-]{7,15}"/>
+            </div>
+            <div class="form-group">
+              <label for="empresa">Empresa / Institución</label>
+              <input type="text" id="empresa" name="empresa" placeholder="Nombre de la empresa"/>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Motivo de Contacto</legend>
+          <div class="form-group">
+            <label for="motivo">Área de interés *</label>
+            <select id="motivo" name="motivo" required>
+              <option value="" disabled selected>— Selecciona una opción —</option>
+              <optgroup label="Oportunidades Laborales">
+                <option value="practicas">Prácticas Pre-profesionales</option>
+                <option value="empleo">Oferta de Empleo</option>
+                <option value="freelance">Proyecto Freelance</option>
+              </optgroup>
+              <optgroup label="Colaboración Académica">
+                <option value="academia">Colaboración Académica</option>
+                <option value="proyecto">Proyecto Conjunto</option>
+              </optgroup>
+              <optgroup label="Otros">
+                <option value="consulta">Consulta Técnica</option>
+                <option value="otro">Otro</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje *</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje aquí…" required minlength="20"></textarea>
+          </div>
+        </fieldset>
+        <button type="submit" class="btn">Enviar Mensaje →</button>
+      </form>
+    </section>
+
+  </div><!-- /col-main -->
+
+  <!-- SIDEBAR -->
+  <aside>
+
+    <!-- HABILIDADES -->
+    <section id="habilidades" class="card">
+      <h2 class="sec-title"><span></span>Habilidades Técnicas</h2>
+      <ul class="skills-list">
+        <li>HTML5</li><li>CSS3</li><li>VS Code</li><li>Git / GitHub</li>
+        <li>Semántica Web</li><li>Formularios HTML</li><li>Tablas HTML</li>
+        <li>Multimedia Web</li><li>Google Workspace</li><li>Markdown</li>
+        <li>Resolución de Problemas</li><li>Trabajo en Equipo</li>
+      </ul>
+    </section>
+
+    <!-- GLOSARIO TI -->
+    <section class="card">
+      <h2 class="sec-title"><span></span>Glosario TI</h2>
+      <dl class="tech-dict">
+        <dt>HTML5</dt>
+        <dd>Lenguaje de marcado estándar para estructurar contenido web con semántica mejorada.</dd>
+        <dt>Semántica Web</dt>
+        <dd>Uso de etiquetas con significado propio para mejorar accesibilidad y SEO.</dd>
+        <dt>VS Code</dt>
+        <dd>Editor de código de Microsoft con soporte a extensiones y Git integrado.</dd>
+        <dt>GitHub</dt>
+        <dd>Plataforma de alojamiento de repositorios Git para control de versiones.</dd>
+        <dt>Google Workspace</dt>
+        <dd>Suite de productividad en la nube: Gmail, Drive, Docs, Sheets y Slides.</dd>
+      </dl>
+    </section>
+
+    <!-- IDIOMAS -->
+    <section id="idiomas" class="card">
+      <h2 class="sec-title"><span></span>Idiomas</h2>
+      <div class="lang-item">
+        <span class="lang-name">Español</span>
+        <div class="dots"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">Inglés Técnico</span>
+        <div class="dots"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+      </div>
+
+      <h2 class="sec-title" style="margin-top:1.1rem"><span></span>Google Workspace</h2>
+      <div class="lang-item"><span class="lang-name">Google Docs</span>
+        <div class="dots"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+      </div>
+      <div class="lang-item"><span class="lang-name">Google Sheets</span>
+        <div class="dots"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+      </div>
+      <div class="lang-item"><span class="lang-name">Google Slides</span>
+        <div class="dots"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+      </div>
+    </section>
+
+    <!-- REFERENCIAS -->
+    <section id="referencias" class="card">
+      <h2 class="sec-title"><span></span>Referencias</h2>
+      <div class="ref-wrap">
+        <div class="ref-icon">RV</div>
+        <div class="ref-data">
+          <strong>Rosell Alejandro Valderrama Chumbes</strong>
+          <span>Docente de Desarrollo de Sistemas</span>
+          <span>IESTP Misioneros Monfortianos</span>
+          <a href="mailto:alenjandro.valderrama@iestpmonfortianos.edu.pe">✉ alenjandro.valderrama@iestpmonfortianos.edu.pe</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB -->
+    <section class="card" style="text-align:center">
+      <h2 class="sec-title" style="justify-content:center"><span></span>Repositorio</h2>
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:.85rem">Código fuente en GitHub</p>
+      <a href="https://github.com/derickvasquez-max" target="_blank" rel="noopener" class="gh-btn">🐙 Ver en GitHub</a>
+    </section>
+
+  </aside>
+
+</div><!-- /grid -->
+</div><!-- /wrapper -->
+
+<footer>
+  <p>© 2025 Derick Vasquez Manrique &nbsp;·&nbsp; Proyecto: <em>Mi Primer Portafolio Profesional</em> &nbsp;·&nbsp; IESTP Misioneros Monfortianos &nbsp;·&nbsp; Hecho con <a href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank">HTML5</a></p>
+</footer>
+
+</body>
+</html>
